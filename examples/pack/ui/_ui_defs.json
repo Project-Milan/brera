@@ -1,0 +1,6 @@
+{
+  "ui_defs": [
+    "ui/market_common.json",
+    "ui/market.json"
+  ]
+}

@@ -1,0 +1,255 @@
+{
+  "namespace": "market",
+
+  "coin_plate": {
+    "type": "image",
+    "texture": "textures/market/bar_back",
+    "size": [84, 20],
+    "controls": [
+      {
+        "coin": {
+          "type": "image",
+          "texture": "textures/market/coin",
+          "size": [16, 16],
+          "anchor_from": "left_middle",
+          "anchor_to": "left_middle",
+          "offset": [3, 0]
+        }
+      },
+      {
+        "amount@market_common.label": {
+          "text": "#coins",
+          "color": "$accent_color",
+          "anchor_from": "right_middle",
+          "anchor_to": "right_middle",
+          "offset": [-6, 0],
+          "bindings": [{ "binding_name": "#coins" }]
+        }
+      }
+    ]
+  },
+
+  "header": {
+    "type": "panel",
+    "size": ["100%", 32],
+    "anchor_from": "top_middle",
+    "anchor_to": "top_middle",
+    "controls": [
+      { "back@market_common.plate": { "size": ["100%", "100%"] } },
+      {
+        "title@market_common.label": {
+          "text": "market.title",
+          "font_scale_factor": 2.0,
+          "anchor_from": "left_middle",
+          "anchor_to": "left_middle",
+          "offset": [12, 0]
+        }
+      },
+      {
+        "coins@market.coin_plate": {
+          "anchor_from": "right_middle",
+          "anchor_to": "right_middle",
+          "offset": [-8, 0]
+        }
+      }
+    ]
+  },
+
+  "offer_card": {
+    "type": "panel",
+    "size": [92, 92],
+    "$offer_binding": { "binding_type": "collection", "binding_collection_name": "offers" },
+    "controls": [
+      {
+        "frame": {
+          "type": "image",
+          "texture": "textures/market/card",
+          "size": ["100% - 4px", "100% - 4px"]
+        }
+      },
+      {
+        "selected_frame": {
+          "type": "image",
+          "texture": "textures/market/card_selected",
+          "size": ["100% - 4px", "100% - 4px"],
+          "bindings": [
+            {
+              "binding_name": "#is_selected",
+              "binding_name_override": "#visible",
+              "binding_type": "collection",
+              "binding_collection_name": "offers"
+            }
+          ]
+        }
+      },
+      {
+        "icon": {
+          "type": "image",
+          "size": [48, 48],
+          "offset": [0, -12],
+          "bindings": [
+            {
+              "binding_name": "#icon",
+              "binding_name_override": "#texture",
+              "binding_type": "collection",
+              "binding_collection_name": "offers"
+            }
+          ]
+        }
+      },
+      {
+        "name@market_common.label": {
+          "text": "#name",
+          "anchor_from": "bottom_middle",
+          "anchor_to": "bottom_middle",
+          "offset": [0, -22],
+          "bindings": [
+            { "binding_name": "#name", "binding_type": "collection", "binding_collection_name": "offers" }
+          ]
+        }
+      },
+      {
+        "price@market_common.label": {
+          "text": "#price",
+          "color": "$accent_color",
+          "anchor_from": "bottom_middle",
+          "anchor_to": "bottom_middle",
+          "offset": [0, -9],
+          "bindings": [
+            { "binding_name": "#price", "binding_type": "collection", "binding_collection_name": "offers" }
+          ]
+        }
+      },
+      {
+        "sold_out@market_common.label": {
+          "text": "market.sold_out",
+          "color": [1.0, 0.45, 0.4],
+          "anchor_from": "top_middle",
+          "anchor_to": "top_middle",
+          "offset": [0, 7],
+          "bindings": [
+            {
+              "binding_name": "#is_sold_out",
+              "binding_name_override": "#visible",
+              "binding_type": "collection",
+              "binding_collection_name": "offers"
+            }
+          ]
+        }
+      }
+    ]
+  },
+
+  "offers": {
+    "type": "grid",
+    "size": [276, 184],
+    "grid_dimensions": [3, 2],
+    "grid_item_template": "market.offer_card",
+    "collection_name": "offers"
+  },
+
+  "stock_bar": {
+    "type": "image",
+    "texture": "textures/market/bar_back",
+    "size": ["100%", 12],
+    "controls": [
+      {
+        "fill": {
+          "type": "image",
+          "texture": "textures/market/bar_fill",
+          "size": ["100% - 2px", "100% - 2px"],
+          "clip_direction": "left",
+          "clip_pixelperfect": false,
+          "bindings": [{ "binding_name": "#stock_ratio", "binding_name_override": "#clip_ratio" }]
+        }
+      }
+    ]
+  },
+
+  "details": {
+    "type": "panel",
+    "size": [220, 184],
+    "controls": [
+      { "back@market_common.plate": { "size": ["100%", "100%"] } },
+      {
+        "rows": {
+          "type": "stack_panel",
+          "orientation": "vertical",
+          "size": ["100% - 24px", "100% - 24px"],
+          "controls": [
+            {
+              "name@market_common.label": {
+                "text": "#selected_name",
+                "font_scale_factor": 2.0,
+                "color": "$accent_color",
+                "bindings": [{ "binding_name": "#selected_name" }]
+              }
+            },
+            { "gap_a": { "type": "panel", "size": [1, 8] } },
+            {
+              "text@market_common.label": {
+                "text": "#selected_text",
+                "size": ["100%", "default"],
+                "color": "$muted_color",
+                "bindings": [{ "binding_name": "#selected_text" }]
+              }
+            },
+            { "gap_b": { "type": "panel", "size": [1, 12] } },
+            {
+              "stock_label@market_common.label": {
+                "text": "#stock_text",
+                "bindings": [{ "binding_name": "#stock_text" }]
+              }
+            },
+            { "gap_c": { "type": "panel", "size": [1, 4] } },
+            { "stock@market.stock_bar": {} },
+            { "gap_d": { "type": "panel", "size": [1, 14] } },
+            {
+              "buy@market_common.text_button": {
+                "$button_text": "market.buy",
+                "$pressed_button_name": "button.buy"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+
+  "market_screen": {
+    "type": "screen",
+    "controls": [
+      {
+        "backdrop": {
+          "type": "image",
+          "texture": "textures/market/backdrop",
+          "size": ["100%", "100%"],
+          "fill": true
+        }
+      },
+      { "header@market.header": {} },
+      {
+        "body": {
+          "type": "stack_panel",
+          "orientation": "horizontal",
+          "size": [508, 184],
+          "offset": [0, 16],
+          "controls": [
+            { "offers@market.offers": {} },
+            { "gap": { "type": "panel", "size": [12, 1] } },
+            { "details@market.details": {} }
+          ]
+        }
+      },
+      {
+        "hint@market_common.label": {
+          "text": "market.hint",
+          "color": "$muted_color",
+          "anchor_from": "bottom_middle",
+          "anchor_to": "bottom_middle",
+          "offset": [0, -10]
+        }
+      }
+    ]
+  }
+}

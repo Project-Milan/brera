@@ -1,0 +1,19 @@
+{
+  "globals": {
+    "#coins": "1,240",
+    "#selected_name": "Brass Compass",
+    "#selected_text": "Points at the place you last slept. Useful after a long night out, less so if you slept somewhere odd.",
+    "#stock_text": "In stock: 7 of 12",
+    "#stock_ratio": 0.58
+  },
+  "collections": {
+    "offers": [
+      { "#name": "Lantern", "#price": "40", "#icon": "textures/market/lantern", "#is_selected": false, "#is_sold_out": false },
+      { "#name": "Compass", "#price": "120", "#icon": "textures/market/compass", "#is_selected": true, "#is_sold_out": false },
+      { "#name": "Rope", "#price": "15", "#icon": "textures/market/rope", "#is_selected": false, "#is_sold_out": false },
+      { "#name": "Old Map", "#price": "300", "#icon": "textures/market/map", "#is_selected": false, "#is_sold_out": true },
+      { "#name": "Tonic", "#price": "65", "#icon": "textures/market/flask", "#is_selected": false, "#is_sold_out": false },
+      { "#name": "Boots", "#price": "90", "#icon": "textures/market/boots", "#is_selected": false, "#is_sold_out": false }
+    ]
+  }
+}

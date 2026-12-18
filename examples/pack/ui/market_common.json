@@ -1,0 +1,40 @@
+{
+  "namespace": "market_common",
+
+  "label": {
+    "type": "label",
+    "color": "$text_color",
+    "shadow": true
+  },
+
+  "plate": {
+    "type": "image",
+    "texture": "textures/market/panel"
+  },
+
+  "button_face": {
+    "type": "image",
+    "size": ["100%", "100%"],
+    "controls": [
+      { "text@market_common.label": { "text": "$button_text" } }
+    ]
+  },
+
+  "text_button": {
+    "type": "button",
+    "size": [120, 24],
+    "$button_text|default": "",
+    "$pressed_button_name|default": "button.none",
+    "default_control": "default",
+    "hover_control": "hover",
+    "pressed_control": "pressed",
+    "button_mappings": [
+      { "from_button_id": "button.menu_select", "to_button_id": "$pressed_button_name", "mapping_type": "pressed" }
+    ],
+    "controls": [
+      { "default@market_common.button_face": { "texture": "textures/market/button" } },
+      { "hover@market_common.button_face": { "texture": "textures/market/button_hover" } },
+      { "pressed@market_common.button_face": { "texture": "textures/market/button_pressed" } }
+    ]
+  }
+}
